@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GadgetGala - Electronics Marketplace</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <style>
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            font-size: 10px;
+            background-color: #ef4444;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .loading-spinner {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+    <link rel="shortcut icon" href="./c/IMG-20250714-WA0074.jpg" type="image/x-icon">
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <i data-feather="shopping-bag" class="text-indigo-600"></i>
+                <span class="text-xl font-bold text-indigo-600">GadgetGala</span>
+            </a>
+            
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#featured" class="text-gray-700 hover:text-indigo-600">Featured</a>
+                <a href="#categories" class="text-gray-700 hover:text-indigo-600">Categories</a>
+                <a href="#deals" class="text-gray-700 hover:text-indigo-600">Deals</a>
+                <a href="#testimonials" class="text-gray-700 hover:text-indigo-600">Reviews</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative">
+                    <a href="#cart" class="text-gray-700 hover:text-indigo-600 relative">
+                        <i data-feather="shopping-cart"></i>
+                        <span id="cart-count" class="cart-badge hidden">0</span>
+                    </a>
+                </div>
+                <button class="md:hidden focus:outline-none" id="mobile-menu-button">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white py-2 px-4 shadow-lg" id="mobile-menu">
+            <a href="#featured" class="block py-2 text-gray-700 hover:text-indigo-600">Featured</a>
+            <a href="#categories" class="block py-2 text-gray-700 hover:text-indigo-600">Categories</a>
+            <a href="#deals" class="block py-2 text-gray-700 hover:text-indigo-600">Deals</a>
+            <a href="#testimonials" class="block py-2 text-gray-700 hover:text-indigo-600">Reviews</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-indigo-500 to-purple-600 text-white py-16">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-8 md:mb-0">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4">Tech Deals You Can't Resist</h1>
+                <p class="text-xl mb-6">Discover the latest gadgets at unbeatable prices. Quality electronics with fast delivery.</p>
+                <div class="flex space-x-4">
+                    <button class="bg-white text-indigo-600 px-6 py-3 rounded-lg font-semibold hover:bg-gray-100 transition">Shop Now</button>
+                    <button class="border-2 border-white px-6 py-3 rounded-lg font-semibold hover:bg-white hover:text-indigo-600 transition">Learn More</button>
+                </div>
+            </div>
+            <div class="md:w-1/2">
+                <img src="http://static.photos/technology/640x360/1" alt="Electronics" class="rounded-lg shadow-xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section id="featured" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Products</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8" id="featured-products">
+                <!-- Products will be loaded here via JavaScript -->
+                <div class="col-span-4 flex justify-center">
+                    <div class="loading-spinner h-12 w-12 border-4 border-indigo-500 border-t-transparent rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section id="categories" class="py-12 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Shop by Category</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition cursor-pointer">
+                    <img src="http://static.photos/technology/320x240/1" alt="Smartphones" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg">Smartphones</h3>
+                        <p class="text-gray-600">Latest models</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition cursor-pointer">
+                    <img src="http://static.photos/technology/320x240/2" alt="Laptops" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg">Laptops</h3>
+                        <p class="text-gray-600">Powerful & portable</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition cursor-pointer">
+                    <img src="http://static.photos/technology/320x240/3" alt="Audio" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg">Audio</h3>
+                        <p class="text-gray-600">Crystal clear sound</p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition cursor-pointer">
+                    <img src="http://static.photos/technology/320x240/4" alt="Accessories" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg">Accessories</h3>
+                        <p class="text-gray-600">Essential add-ons</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daily Deals -->
+    <section id="deals" class="py-12 bg-indigo-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Today's Deals</h2>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="deals-container">
+                <!-- Deals will be loaded here via JavaScript -->
+                <div class="col-span-3 flex justify-center">
+                    <div class="loading-spinner h-12 w-12 border-4 border-indigo-500 border-t-transparent rounded-full"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonials" class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">What Our Customers Say</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-indigo-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Alex Johnson</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"The delivery was super fast and the product was exactly as described. Will definitely shop here again!"</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-indigo-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Sarah Miller</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Great customer service! They helped me choose the perfect laptop for my needs."</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg shadow">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 rounded-full bg-indigo-100 flex items-center justify-center">
+                            <i data-feather="user" class="text-indigo-600"></i>
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-semibold">Michael Chen</h4>
+                            <div class="flex text-yellow-400">
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                                <i data-feather="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600">"Unbeatable prices for the quality. My new headphones are amazing!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cart-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute right-0 top-0 h-full w-full md:w-1/3 bg-white shadow-lg overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">Your Cart</h3>
+                    <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                        <i data-feather="x"></i>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="mb-6">
+                    <p class="text-gray-500 text-center py-8">Your cart is empty</p>
+                </div>
+                
+                <div class="border-t pt-4">
+                    <div class="flex justify-between mb-2">
+                        <span class="font-semibold">Subtotal</span>
+                        <span id="cart-subtotal">$0.00</span>
+                    </div>
+                    <div class="flex justify-between mb-4">
+                        <span class="font-semibold">Shipping</span>
+                        <span>Free</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold">
+                        <span>Total</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                    
+                    <button class="w-full bg-indigo-600 text-white py-3 rounded-lg mt-6 hover:bg-indigo-700 transition">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">GadgetGala</h3>
+                    <p class="text-gray-400">Your one-stop shop for the latest electronics and gadgets at unbeatable prices.</p>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">Smartphones</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Laptops</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Audio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Accessories</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Blog</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-4">Stay Connected</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="facebook"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="twitter"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-white"><i data-feather="youtube"></i></a>
+                    </div>
+                    <p class="text-gray-400">Subscribe to our newsletter</p>
+                    <div class="mt-2 flex">
+                        <input type="email" placeholder="Your email" class="px-3 py-2 bg-gray-800 text-white rounded-l focus:outline-none w-full">
+                        <button class="bg-indigo-600 px-4 py-2 rounded-r hover:bg-indigo-700 transition">
+                            <i data-feather="send"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+                <p>© 2023 GadgetGala. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Sample product data
+        const products = [
+            {
+                id: 1,
+                name: "Quantum X Smartphone",
+                price: 699.99,
+                discount: 749.99,
+                rating: 4,
+                image: "http://static.photos/technology/320x240/11",
+                category: "smartphones",
+                description: "The latest flagship smartphone with 120Hz AMOLED display and 108MP camera."
+            },
+            {
+                id: 2,
+                name: "Nebula Pro Laptop",
+                price: 1299.99,
+                discount: 1499.99,
+                rating: 5,
+                image: "http://static.photos/technology/320x240/12",
+                category: "laptops",
+                description: "Ultra-thin laptop with 11th gen Intel i7 processor and 16GB RAM."
+            },
+            {
+                id: 3,
+                name: "Sonic Elite Headphones",
+                price: 199.99,
+                discount: 249.99,
+                rating: 4,
+                image: "http://static.photos/technology/320x240/13",
+                category: "audio",
+                description: "Noise-cancelling wireless headphones with 30-hour battery life."
+            },
+            {
+                id: 4,
+                name: "Pixel Watch 2",
+                price: 349.99,
+                discount: 399.99,
+                rating: 5,
+                image: "http://static.photos/technology/320x240/14",
+                category: "wearables",
+                description: "Smartwatch with health tracking and LTE connectivity."
+            },
+            {
+                id: 5,
+                name: "Thunderbolt 4 Dock",
+                price: 249.99,
+                discount: 299.99,
+                rating: 4,
+                image: "http://static.photos/technology/320x240/15",
+                category: "accessories",
+                description: "Expand your laptop's connectivity with multiple ports."
+            },
+            {
+                id: 6,
+                name: "Galaxy Tab S9",
+                price: 799.99,
+                discount: 899.99,
+                rating: 5,
+                image: "http://static.photos/technology/320x240/16",
+                category: "tablets",
+                description: "Premium Android tablet with S Pen included."
+            },
+            {
+                id: 7,
+                name: "Zenith Wireless Earbuds",
+                price: 129.99,
+                discount: 159.99,
+                rating: 4,
+                image: "http://static.photos/technology/320x240/17",
+                category: "audio",
+                description: "True wireless earbuds with active noise cancellation."
+            },
+            {
+                id: 8,
+                name: "Fusion Power Bank",
+                price: 49.99,
+                discount: 59.99,
+                rating: 4,
+                image: "http://static.photos/technology/320x240/18",
+                category: "accessories",
+                description: "20,000mAh power bank with fast charging support."
+            }
+        ];
+
+        // Cart functionality
+        let cart = [];
+        
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            feather.replace();
+            
+            // Mobile menu toggle
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            mobileMenuButton.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // Load products
+            renderProducts();
+            renderDeals();
+            
+            // Cart modal
+            const cartModal = document.getElementById('cart-modal');
+            const closeCartButton = document.getElementById('close-cart');
+            
+            document.querySelector('a[href="#cart"]').addEventListener('click', function(e) {
+                e.preventDefault();
+                cartModal.classList.remove('hidden');
+                renderCart();
+            });
+            
+            closeCartButton.addEventListener('click', function() {
+                cartModal.classList.add('hidden');
+            });
+            
+            // Close modal when clicking outside
+            cartModal.addEventListener('click', function(e) {
+                if (e.target === cartModal) {
+                    cartModal.classList.add('hidden');
+                }
+            });
+        });
+        
+        // Render featured products
+        function renderProducts() {
+            const container = document.getElementById('featured-products');
+            container.innerHTML = '';
+            
+            products.slice(0, 8).forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'bg-white rounded-lg shadow-md overflow-hidden product-card transition duration-300';
+                
+                const discountPercentage = Math.round(((product.discount - product.price) / product.discount) * 100);
+                
+                productElement.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                        ${discountPercentage > 0 ? 
+                            `<div class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                                ${discountPercentage}% OFF
+                            </div>` : ''}
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">${product.name}</h3>
+                        <div class="flex items-center mb-2">
+                            ${renderRating(product.rating)}
+                            <span class="text-gray-500 text-sm ml-1">(${product.rating})</span>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-lg font-bold text-indigo-600">$${product.price.toFixed(2)}</span>
+                            ${product.discount > product.price ? 
+                                `<span class="text-sm text-gray-500 line-through ml-2">$${product.discount.toFixed(2)}</span>` : ''}
+                        </div>
+                        <button class="w-full mt-4 bg-indigo-100 text-indigo-600 py-2 rounded hover:bg-indigo-600 hover:text-white transition add-to-cart" 
+                                data-id="${product.id}">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(productElement);
+            });
+            
+            // Add event listeners to all add-to-cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Render daily deals
+        function renderDeals() {
+            const container = document.getElementById('deals-container');
+            container.innerHTML = '';
+            
+            // Get 3 random products with discounts
+            const dealProducts = [...products]
+                .filter(p => p.discount > p.price)
+                .sort(() => 0.5 - Math.random())
+                .slice(0, 3);
+            
+            dealProducts.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.className = 'bg-white rounded-lg shadow-md overflow-hidden product-card transition duration-300';
+                
+                const discountPercentage = Math.round(((product.discount - product.price) / product.discount) * 100);
+                const timeLeft = Math.floor(Math.random() * 24) + 1;
+                
+                productElement.innerHTML = `
+                    <div class="relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-48 object-cover">
+                        <div class="absolute top-2 left-2 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded">
+                            ${discountPercentage}% OFF
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <h3 class="font-semibold text-lg mb-1">${product.name}</h3>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center">
+                                ${renderRating(product.rating)}
+                                <span class="text-gray-500 text-sm ml-1">(${product.rating})</span>
+                            </div>
+                            <div class="bg-red-100 text-red-600 text-xs px-2 py-1 rounded">
+                                Deal ends in ${timeLeft}h
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <span class="text-lg font-bold text-indigo-600">$${product.price.toFixed(2)}</span>
+                            <span class="text-sm text-gray-500 line-through ml-2">$${product.discount.toFixed(2)}</span>
+                        </div>
+                        <button class="w-full mt-4 bg-indigo-600 text-white py-2 rounded hover:bg-indigo-700 transition add-to-cart" 
+                                data-id="${product.id}">
+                            Add to Cart
+                        </button>
+                    </div>
+                `;
+                
+                container.appendChild(productElement);
+            });
+            
+            // Add event listeners to all add-to-cart buttons
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    addToCart(productId);
+                });
+            });
+        }
+        
+        // Render star rating
+        function renderRating(rating) {
+            let stars = '';
+            for (let i = 1; i <= 5; i++) {
+                stars += i <= rating ? 
+                    '<i data-feather="star" class="w-4 h-4 fill-current text-yellow-400"></i>' : 
+                    '<i data-feather="star" class="w-4 h-4 text-yellow-400"></i>';
+            }
+            return stars;
+        }
+        
+        // Add product to cart
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+            
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    quantity: 1
+                });
+            }
+            
+            updateCartCount();
+            feather.replace();
+            
+            // Show a notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-500 text-white px-4 py-2 rounded-lg shadow-lg flex items-center';
+            notification.innerHTML = `
+                <i data-feather="check-circle" class="mr-2"></i>
+                <span>Added to cart</span>
+            `;
+            document.body.appendChild(notification);
+            feather.replace();
+            
+            setTimeout(() => {
+                notification.classList.add('opacity-0', 'transition', 'duration-300');
+                setTimeout(() => notification.remove(), 300);
+            }, 2000);
+        }
+        
+        // Update cart count in navbar
+        function updateCartCount() {
+            const count = cart.reduce((total, item) => total + item.quantity, 0);
+            const cartCount = document.getElementById('cart-count');
+            
+            if (count > 0) {
+                cartCount.textContent = count;
+                cartCount.classList.remove('hidden');
+            } else {
+                cartCount.classList.add('hidden');
+            }
+        }
+        
+        // Render cart items in modal
+        function renderCart() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartSubtotal = document.getElementById('cart-subtotal');
+            const cartTotal = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-gray-500 text-center py-8">Your cart is empty</p>';
+                cartSubtotal.textContent = '$0.00';
+                cartTotal.textContent = '$0.00';
+                return;
+            }
+            
+            cartItemsContainer.innerHTML = '';
+            
+            cart.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.className = 'flex items-center py-4 border-b';
+                
+                cartItemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                    <div class="ml-4 flex-1">
+                        <h4 class="font-semibold">${item.name}</h4>
+                        <p class="text-gray-600 text-sm">$${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="flex items-center">
+                        <button class="w-8 h-8 flex items-center justify-center border rounded decrease-quantity" data-id="${item.id}">
+                            <i data-feather="minus" class="w-4 h-4"></i>
+                        </button>
+                        <span class="mx-2">${item.quantity}</span>
+                        <button class="w-8 h-8 flex items-center justify-center border rounded increase-quantity" data-id="${item.id}">
+                            <i data-feather="plus" class="w-4 h-4"></i>
+                        </button>
+                        <button class="ml-4 text-red-500 hover:text-red-700 remove-item" data-id="${item.id}">
+                            <i data-feather="trash-2" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItemElement);
+            });
+            
+            // Calculate totals
+            const subtotal = cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+            cartSubtotal.textContent = `$${subtotal.toFixed(2)}`;
+            cartTotal.textContent = `$${subtotal.toFixed(2)}`;
+            
+            // Add event listeners to quantity buttons
+            document.querySelectorAll('.increase-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const item = cart.find(item => item.id === productId);
+                    if (item) {
+                        item.quantity += 1;
+                        renderCart();
+                        updateCartCount();
+                        feather.replace();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.decrease-quantity').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const itemIndex = cart.findIndex(item => item.id === productId);
+                    
+                    if (itemIndex !== -1) {
+                        if (cart[itemIndex].quantity > 1) {
+                            cart[itemIndex].quantity -= 1;
+                        } else {
+                            cart.splice(itemIndex, 1);
+                        }
+                        renderCart();
+                        updateCartCount();
+                        feather.replace();
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-id'));
+                    const itemIndex = cart.findIndex(item => item.id === productId);
+                    
+                    if (itemIndex !== -1) {
+                        cart.splice(itemIndex, 1);
+                        renderCart();
+                        updateCartCount();
+                        feather.replace();
+                    }
+                });
+            });
+            
+            feather.replace();
+        }
+    </script>
+</body>
+</html>
